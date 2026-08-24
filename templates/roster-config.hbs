@@ -1,0 +1,47 @@
+<div class="rpq-config">
+  <p class="rpq-config-hint">Add one seat per player (or per character, if a player runs more than one). Seats without a linked player are treated as GM-controlled and can only be advanced by you.</p>
+
+  <form>
+    <div class="form-group">
+      <label>Player</label>
+      <select name="userId">
+        <option value="">— none / GM-controlled —</option>
+        {{#each users}}
+          <option value="{{this.id}}">{{this.name}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Character (optional)</label>
+      <select name="actorId">
+        <option value="">— none —</option>
+        {{#each actors}}
+          <option value="{{this.id}}">{{this.name}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Display name (optional override)</label>
+      <input type="text" name="name" placeholder="Defaults to the player or character name">
+    </div>
+    <button type="button" data-action="addSeat"><i class="fa-solid fa-plus"></i> Add Seat</button>
+  </form>
+
+  <hr>
+
+  <ol class="rpq-config-list">
+    {{#each seats}}
+      <li data-roster-id="{{this.id}}" style="--seat-color: {{this.color}}">
+        <span class="rpq-dot"></span>
+        <span class="rpq-name">{{this.name}}</span>
+        <span class="rpq-config-actions">
+          <button type="button" data-action="moveUp" title="Move up"><i class="fa-solid fa-arrow-up"></i></button>
+          <button type="button" data-action="moveDown" title="Move down"><i class="fa-solid fa-arrow-down"></i></button>
+          <button type="button" data-action="removeSeat" title="Remove"><i class="fa-solid fa-trash"></i></button>
+        </span>
+      </li>
+    {{else}}
+      <li class="rpq-empty">No seats yet — add your players above.</li>
+    {{/each}}
+  </ol>
+</div>

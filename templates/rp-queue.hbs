@@ -1,0 +1,87 @@
+<div class="rpq-panel">
+  <div class="rpq-toolbar">
+    {{#if isGM}}
+      <button type="button" data-action="openConfig" title="Configure roster">
+        <i class="fa-solid fa-users-gear"></i>
+      </button>
+      {{#if roundActive}}
+        <button type="button" data-action="nextTurn" title="Move to the next person">
+          <i class="fa-solid fa-forward-step"></i> Next
+        </button>
+        <button type="button" data-action="holdCurrent" title="Hold this person's RP for later">
+          <i class="fa-solid fa-pause"></i> Hold
+        </button>
+        <button type="button" data-action="endRound" title="End the round">
+          <i class="fa-solid fa-stop"></i> End
+        </button>
+      {{else}}
+        <button type="button" data-action="startRound" {{#unless hasRoster}}disabled{{/unless}} title="Start a new round">
+          <i class="fa-solid fa-play"></i> Start Round
+        </button>
+      {{/if}}
+      <button type="button" data-action="resetRound" title="Clear the current round">
+        <i class="fa-solid fa-rotate-left"></i>
+      </button>
+    {{/if}}
+  </div>
+
+  <div class="rpq-status">
+    {{#if roundActive}}
+      <span>{{remaining}} left this round{{#if heldCount}} · {{heldCount}} on hold{{/if}}</span>
+    {{else}}
+      <span>No round in progress{{#if heldCount}} · {{heldCount}} on hold{{/if}}</span>
+    {{/if}}
+  </div>
+
+  {{#unless hasRoster}}
+    <p class="rpq-empty">
+      {{#if isGM}}
+        Click the roster icon above to add your players.
+      {{else}}
+        Waiting for the GM to set up the roster.
+      {{/if}}
+    </p>
+  {{/unless}}
+
+  <ol class="rpq-seats">
+    {{#each seats}}
+      <li
+        class="rpq-seat {{#if this.isCurrent}}is-current{{/if}} {{#if this.isHeld}}is-held{{/if}} {{#if this.isDone}}is-done{{/if}} {{#if this.isRaised}}is-raised{{/if}}"
+        data-roster-id="{{this.id}}"
+        style="--seat-color: {{this.color}}"
+      >
+        <span class="rpq-dot"></span>
+        {{#if this.img}}<img class="rpq-portrait" src="{{this.img}}" alt="">{{/if}}
+        <span class="rpq-name">{{this.name}}</span>
+        <span class="rpq-status-label">{{this.statusLabel}}</span>
+        <span class="rpq-actions">
+          {{#if this.isMine}}
+            {{#unless this.isCurrent}}
+              {{#if this.isRaised}}
+                <button type="button" data-action="lowerHand" title="Lower hand"><i class="fa-solid fa-hand"></i></button>
+              {{else}}
+                <button type="button" data-action="raiseHand" title="Raise hand"><i class="fa-regular fa-hand"></i></button>
+              {{/if}}
+            {{/unless}}
+          {{/if}}
+          {{#if ../isGM}}
+            {{#if this.isCurrent}}
+              <button type="button" data-action="holdCurrent" title="Hold — return to them later"><i class="fa-solid fa-pause"></i></button>
+            {{else}}
+              {{#if this.isHeld}}
+                <button type="button" data-action="recallSeat" title="Bring back into play"><i class="fa-solid fa-rotate-left"></i></button>
+              {{else}}
+                {{#if this.isDone}}
+                  <button type="button" data-action="recallSeat" title="Mark not-done"><i class="fa-solid fa-rotate-left"></i></button>
+                {{else}}
+                  <button type="button" data-action="setActive" title="Give them the floor now"><i class="fa-solid fa-comment"></i></button>
+                  <button type="button" data-action="skipSeat" title="Skip (absent)"><i class="fa-solid fa-forward"></i></button>
+                {{/if}}
+              {{/if}}
+            {{/if}}
+          {{/if}}
+        </span>
+      </li>
+    {{/each}}
+  </ol>
+</div>

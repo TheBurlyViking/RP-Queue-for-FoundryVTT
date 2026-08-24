@@ -1,0 +1,33 @@
+{
+  "id": "rp-queue",
+  "title": "RP Queue — Encounter Turn Tracker",
+  "description": "A shared, always-visible RP queue for large groups. Players raise their hand for RP; the GM steps through the party in turn and can put anyone 'on hold' to come back to later without losing their place. Built for busy tables (5-8+ players) where cross-talk makes it hard to give everyone a moment.",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "12",
+    "verified": "13"
+  },
+  "authors": [
+    { "name": "Harry" }
+  ],
+  "esmodules": [
+    "scripts/rp-queue.js"
+  ],
+  "styles": [
+    "styles/rp-queue.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "socket": true,
+  "url": "https://github.com/TheBurlyViking/RP-Queue-for-FoundryVTT",
+  "manifest": "https://github.com/TheBurlyViking/RP-Queue-for-FoundryVTT/releases/latest/download/module.json",
+  "download": "https://github.com/TheBurlyViking/RP-Queue-for-FoundryVTT/releases/download/1.0.0/module.zip",
+  "bugs": "https://github.com/TheBurlyViking/RP-Queue-for-FoundryVTT/issues",
+  "readme": "https://raw.githubusercontent.com/TheBurlyViking/RP-Queue-for-FoundryVTT/main/README.md",
+  "license": "https://raw.githubusercontent.com/TheBurlyViking/RP-Queue-for-FoundryVTT/main/LICENSE.txt"
+}
